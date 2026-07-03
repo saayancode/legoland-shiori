@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGOLAND NAGOYA｜家族のしおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D6001C;
+  --yellow:#FFCD03;
+  --blue:#0057B8;
+  --green:#00963F;
+  --black:#1B1B1B;
+  --gray:#EDEBE6;
+  --white:#FFFFFF;
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'M PLUS Rounded 1c',sans-serif;
+  font-weight:500;
+  background:var(--white);
+  color:var(--black);
+  line-height:1.7;
+  padding-bottom:86px; /* bottom nav分 */
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+
+/* ===== スタッド（レゴのポッチ） ===== */
+.studs{display:flex;gap:8px;margin-bottom:6px;}
+.stud{
+  width:16px;height:16px;border-radius:50%;
+  background:rgba(255,255,255,.35);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.15), inset 0 2px 0 rgba(255,255,255,.25);
+}
+
+/* ===== ヘッダー ===== */
+header{
+  background:var(--red);
+  color:var(--white);
+  padding:22px 0 18px;
+  box-shadow:0 6px 0 #A30016;
+  margin-bottom:22px;
+}
+header .eyebrow{
+  font-family:'Baloo 2',sans-serif;
+  font-weight:700;letter-spacing:.18em;font-size:.72rem;
+  opacity:.9;text-transform:uppercase;
+}
+header h1{
+  font-family:'Baloo 2','M PLUS Rounded 1c',sans-serif;
+  font-weight:800;font-size:2rem;line-height:1.15;letter-spacing:.01em;
+}
+header .sub{font-weight:700;font-size:.9rem;margin-top:4px;}
+.family{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--white);color:var(--black);
+  font-weight:800;font-size:.82rem;
+  padding:4px 12px;border-radius:999px;
+  box-shadow:0 3px 0 rgba(0,0,0,.25);
+}
+.chip .head{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--yellow);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.15);
+}
+
+/* ===== クイック情報バー ===== */
+.quickbar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-bottom:24px;
+}
+.quick{
+  background:var(--gray);border-radius:var(--radius);
+  padding:10px 8px;text-align:center;
+  font-size:.75rem;font-weight:700;line-height:1.4;
+}
+.quick b{display:block;font-size:.95rem;font-weight:800;}
+.quick.warn{background:var(--yellow);}
+
+/* ===== セクション共通 ===== */
+section{display:none;animation:pop .18s ease-out;}
+section.active{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){
+  section{animation:none;}
+  html{scroll-behavior:auto;}
+}
+
+.brick-head{
+  border-radius:var(--radius);
+  padding:14px 16px 12px;
+  color:var(--white);
+  margin-bottom:16px;
+}
+.brick-head h2{
+  font-weight:800;font-size:1.25rem;line-height:1.3;
+}
+.brick-head p{font-size:.85rem;font-weight:700;opacity:.95;margin-top:2px;}
+.bh-red{background:var(--red);box-shadow:0 5px 0 #A30016;}
+.bh-blue{background:var(--blue);box-shadow:0 5px 0 #003E85;}
+.bh-green{background:var(--green);box-shadow:0 5px 0 #006B2D;}
+.bh-yellow{background:var(--yellow);color:var(--black);box-shadow:0 5px 0 #D3A800;}
+.bh-yellow .stud{background:rgba(0,0,0,.12);}
+.bh-black{background:var(--black);box-shadow:0 5px 0 #000;}
+
+/* ===== カード ===== */
+.card{
+  border:3px solid var(--black);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin-bottom:12px;
+  background:var(--white);
+  box-shadow:0 4px 0 var(--black);
+}
+.card h3{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.card p{font-size:.88rem;margin-top:4px;}
+.card .meta{font-size:.8rem;font-weight:700;color:#555;margin-top:6px;}
+
+.badge{
+  display:inline-block;font-size:.68rem;font-weight:800;
+  padding:2px 8px;border-radius:6px;color:var(--white);
+  vertical-align:middle;white-space:nowrap;
+}
+.b-red{background:var(--red);}
+.b-blue{background:var(--blue);}
+.b-green{background:var(--green);}
+.b-yellow{background:var(--yellow);color:var(--black);}
+
+.tip{
+  background:var(--yellow);
+  border-radius:var(--radius);
+  padding:12px 14px;
+  font-size:.85rem;font-weight:700;
+  margin:14px 0;
+  box-shadow:0 4px 0 #D3A800;
+}
+
+h4.sub-head{
+  font-weight:800;font-size:.95rem;
+  margin:20px 0 10px;
+  display:flex;align-items:center;gap:8px;
+}
+h4.sub-head::before{
+  content:"";width:14px;height:14px;border-radius:4px;
+  background:var(--black);flex-shrink:0;
+}
+
+/* ===== スケジュール ===== */
+.slot{
+  display:flex;gap:12px;margin-bottom:10px;align-items:stretch;
+}
+.slot .time{
+  flex-shrink:0;width:64px;
+  background:var(--black);color:var(--white);
+  border-radius:8px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;line-height:1.1;
+  padding:8px 4px;
+  box-shadow:0 3px 0 #000;
+}
+.slot .time small{font-size:.62rem;font-weight:700;opacity:.7;}
+.slot .body{
+  flex:1;background:var(--gray);border-radius:8px;padding:10px 14px;
+}
+.slot .body b{font-size:.92rem;font-weight:800;display:block;}
+.slot .body span{font-size:.82rem;}
+.slot.c-red .time{background:var(--red);box-shadow:0 3px 0 #A30016;}
+.slot.c-blue .time{background:var(--blue);box-shadow:0 3px 0 #003E85;}
+.slot.c-green .time{background:var(--green);box-shadow:0 3px 0 #006B2D;}
+.slot.c-yellow .time{background:var(--yellow);color:var(--black);box-shadow:0 3px 0 #D3A800;}
+
+/* ===== 天気トグル ===== */
+.weather-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.wbtn{
+  font-family:inherit;font-weight:800;font-size:1rem;
+  padding:14px 8px;border-radius:var(--radius);cursor:pointer;
+  border:3px solid var(--black);
+  background:var(--white);color:var(--black);
+  box-shadow:0 4px 0 var(--black);
+  transition:transform .08s;
+}
+.wbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--black);}
+.wbtn.on.rain{background:var(--blue);color:var(--white);}
+.wbtn.on.sun{background:var(--yellow);}
+.wgroup{display:none;}
+.wgroup.active{display:block;}
+
+/* ===== チェックリスト ===== */
+.progress{
+  font-weight:800;font-size:.9rem;margin-bottom:12px;
+  background:var(--gray);border-radius:8px;padding:10px 14px;
+}
+.check{
+  display:flex;align-items:center;gap:12px;
+  border:3px solid var(--black);border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:10px;
+  font-weight:700;font-size:.92rem;
+  cursor:pointer;user-select:none;
+  box-shadow:0 4px 0 var(--black);
+  background:var(--white);
+  transition:background .12s, transform .08s;
+}
+.check .box{
+  width:24px;height:24px;border-radius:6px;flex-shrink:0;
+  border:3px solid var(--black);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:var(--white);font-size:.9rem;
+  background:var(--white);
+}
+.check.done{background:var(--green);color:var(--white);transform:translateY(2px);box-shadow:0 2px 0 var(--black);}
+.check.done .box{background:var(--white);color:var(--green);border-color:var(--white);}
+
+/* ===== フッター ===== */
+footer{
+  text-align:center;padding:28px 16px 10px;
+  font-size:.72rem;font-weight:700;color:#999;
+}
+
+/* ===== 下部ナビ ===== */
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  background:var(--black);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 0 rgba(0,0,0,.15);
+}
+.nav-inner{
+  max-width:640px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+}
+.tab{
+  font-family:inherit;font-weight:800;font-size:.68rem;
+  border:none;border-radius:8px;cursor:pointer;
+  padding:8px 2px 7px;
+  background:#3A3A3A;color:#BBB;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  position:relative;
+  transition:transform .08s;
+}
+.tab .t-studs{display:flex;gap:3px;}
+.tab .t-stud{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);}
+.tab .icon{font-size:1.05rem;line-height:1;}
+.tab.on{color:var(--white);transform:translateY(-3px);}
+.tab.on[data-tab="schedule"]{background:var(--red);}
+.tab.on[data-tab="play"]{background:var(--blue);}
+.tab.on[data-tab="food"]{background:var(--green);}
+.tab.on[data-tab="access"]{background:var(--yellow);color:var(--black);}
+.tab.on[data-tab="items"]{background:var(--white);color:var(--black);}
+.tab.on .t-stud{background:rgba(255,255,255,.45);}
+.tab.on[data-tab="access"] .t-stud,
+.tab.on[data-tab="items"] .t-stud{background:rgba(0,0,0,.18);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
+    <div class="eyebrow">Family Trip Guide</div>
+    <h1>LEGOLAND<br>NAGOYA</h1>
+    <div class="sub">家族5人・日帰りのしおり</div>
+    <div class="family">
+      <span class="chip"><span class="head"></span>みおり 9</span>
+      <span class="chip"><span class="head"></span>れおな 6</span>
+      <span class="chip"><span class="head"></span>あおい 4</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="quickbar">
+    <div class="quick">滞在時間<b>10:30–16:00</b></div>
+    <div class="quick">駐車場<b>立体 3階</b></div>
+    <div class="quick warn">1DAYパス<b>再入場 不可</b></div>
+  </div>
+
+  <!-- ===== 予定 ===== -->
+  <section id="schedule" class="active">
+    <div class="brick-head bh-red">
+      <div class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
+      <h2>きょうの予定</h2>
+      <p>天気に合わせてゆるく調整してOK</p>
+    </div>
+
+    <div class="slot c-red"><div class="time">10:30<small>–11:00</small></div><div class="body"><b>入園・パーク散策</b><span>ミニランドを見ながら雰囲気を楽しむ。記念写真も🎬</span></div></div>
+    <div class="slot c-blue"><div class="time">11:00<small>–12:00</small></div><div class="body"><b>アトラクション①</b><span>雨→屋内（サブマリン等）／晴れ→屋外（ドラゴン等）</span></div></div>
+    <div class="slot c-green"><div class="time">12:00<small>–13:00</small></div><div class="body"><b>ランチ</b><span>11:30台に入れると混雑回避。「ごはん」タブ参照🍔</span></div></div>
+    <div class="slot c-blue"><div class="time">13:00<small>–14:00</small></div><div class="body"><b>ショー・4D映画</b><span>ニンジャゴー・ライブやパレス・シネマで座って休憩も兼ねる</span></div></div>
+    <div class="slot c-yellow"><div class="time">14:00<small>–15:00</small></div><div class="body"><b>デュプロ・バレー</b><span>れおな・あおいがゆっくり遊べるエリア。大人も一息</span></div></div>
+    <div class="slot c-red"><div class="time">15:00<small>–16:00</small></div><div class="body"><b>お土産・退園</b><span>最後に思い出の品を選んで締めくくり🎁</span></div></div>
+
+    <div class="tip">💡 あおいが疲れたらデュプロ・バレーで休憩。ベビーカー貸出（有料）もあり。</div>
+  </section>
+
+  <!-- ===== あそぶ ===== -->
+  <section id="play">
+    <div class="brick-head bh-blue">
+      <div class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
+      <h2>あそぶ｜天気別プラン</h2>
+      <p>当日は雨が降ったり止んだりの予報</p>
+    </div>
+
+    <div class="weather-toggle">
+      <button class="wbtn rain on" data-w="rain">☔ 雨のとき</button>
+      <button class="wbtn sun" data-w="sun">☀️ 晴れてるとき</button>
+    </div>
+
+    <div class="wgroup active" id="w-rain">
+      <p style="font-size:.88rem;margin-bottom:12px;font-weight:700;">雨の日こそ屋内アトラクション攻略のチャンス。人が少なめでゆっくり回れる。</p>
+      <div class="card"><h3>🚢 サブマリン・アドベンチャー <span class="badge b-blue">全員OK</span></h3><p>潜水艦で本物の魚とレゴのオブジェを鑑賞。完全屋内。</p><p class="meta">おすすめ度 ★★★★★</p></div>
+      <div class="card"><h3>🏭 レゴ・ファクトリー・ツアー <span class="badge b-blue">全員OK</span></h3><p>ブロックの製造工程を見学。限定ブロックがもらえる！</p><p class="meta">おすすめ度 ★★★★★</p></div>
+      <div class="card"><h3>🎬 パレス・シネマ（4D映画） <span class="badge b-blue">全員OK</span></h3><p>風や水しぶきの演出つきレゴムービー。座って休憩にも◎</p><p class="meta">おすすめ度 ★★★★</p></div>
+      <div class="card"><h3>🥋 レゴニンジャゴー・ライブ <span class="badge b-blue">全員OK</span></h3><p>屋内ステージのライブショー。プロジェクションマッピングが圧巻。</p><p class="meta">おすすめ度 ★★★★★</p></div>
+      <div class="card"><h3>🎠 デュプロ・バレー <span class="badge b-yellow">れおな・あおい向け</span></h3><p>屋根付きの幼児向けプレイエリア。</p><p class="meta">おすすめ度 ★★★★★</p></div>
+      <div class="card"><h3>🎮 ロスト・キングダム・アドベンチャー <span class="badge b-blue">全員OK</span></h3><p>屋内シューティング。レーザー銃で的当て、家族対決が盛り上がる。</p><p class="meta">おすすめ度 ★★★★</p></div>
+      <div class="tip">🎁 スタッフに「雨の日シールありますか？」と聞くと限定ステッカーがもらえることあり。</div>
+    </div>
+
+    <div class="wgroup" id="w-sun">
+      <p style="font-size:.88rem;margin-bottom:12px;font-weight:700;">雨が止んだら屋外へ。濡れてもいい着替えがあると安心。</p>
+      <div class="card"><h3>🐉 ザ・ドラゴン <span class="badge b-red">みおり・れおな向け</span></h3><p>ミニコースター。スリル満点！</p><p class="meta">おすすめ度 ★★★★★</p></div>
+      <div class="card"><h3>🚗 ドライビング・スクール <span class="badge b-red">6歳以上</span></h3><p>レゴの車を自分で運転。免許証風カードも作れる。</p><p class="meta">おすすめ度 ★★★★</p></div>
+      <div class="card"><h3>🚙 ジュニア・ドライビング・スクール <span class="badge b-yellow">あおい向け</span></h3><p>小さい子向けの運転体験。</p><p class="meta">おすすめ度 ★★★★★</p></div>
+      <div class="card"><h3>🏘️ ミニランド <span class="badge b-blue">全員OK</span></h3><p>日本の名所をレゴで再現。じっくり見ると発見だらけ。</p><p class="meta">おすすめ度 ★★★★</p></div>
+      <div class="card"><h3>🌊 スクイッド・サーファー <span class="badge b-green">濡れてもOKな時</span></h3><p>水しぶきを浴びるアトラクション。晴れの日は爽快。</p><p class="meta">おすすめ度 ★★★★</p></div>
+    </div>
+  </section>
+
+  <!-- ===== ごはん ===== -->
+  <section id="food">
+    <div class="brick-head bh-green">
+      <div class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
+      <h2>ごはん｜コスパ重視</h2>
+      <p>家族5人、狙い目は11:30入店</p>
+    </div>
+
+    <h4 class="sub-head">園内（再入場いらず）</h4>
+    <div class="card"><h3>🥪 ファクトリー・サンドウィッチ <span class="badge b-green">¥1,000–1,500</span></h3><p>サンドイッチセット、キッズセット（¥1,000）。屋内席多めで手軽。</p></div>
+    <div class="card"><h3>🍗 チキン・ダイナー <span class="badge b-green">¥1,000–1,500</span></h3><p>ファミリーセット約¥4,000で4人分。5人でシェアもアリ。</p></div>
+    <div class="card"><h3>🍜 ニンジャ・キッチン <span class="badge b-green">¥1,000以下</span></h3><p>焼きそば・チャーハンなど。園内では安価で提供も早い。</p></div>
+    <div class="tip">💡 11:30–12:00の早めランチで混雑回避。</div>
+
+    <h4 class="sub-head">メイカーズ・ピア（園外）</h4>
+    <div class="card" style="border-color:var(--red);box-shadow:0 4px 0 var(--red);"><h3>⚠️ 再入場ルール注意</h3><p>1DAYパスは<b>再入場不可</b>。コンボ1DAYパスまたは年パスなら1回だけ再入場OK。</p></div>
+    <div class="card"><h3>🍕 ピッツェリア マリノ バンビーナ <span class="badge b-green">¥1,500–2,500</span></h3><p>ピザ・パスタ、食べ放題プランも。子連れに優しい。</p></div>
+    <div class="card"><h3>🍛 CoCo壱番屋 <span class="badge b-green">¥1,000–1,500</span></h3><p>安定の味とコスパ。コンセプト店舗で特別感あり。</p></div>
+  </section>
+
+  <!-- ===== アクセス ===== -->
+  <section id="access">
+    <div class="brick-head bh-yellow">
+      <div class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
+      <h2>アクセス・駐車場</h2>
+      <p>雨でもほぼ濡れずに入園できる</p>
+    </div>
+
+    <h4 class="sub-head">🚗 車の場合（おすすめ）</h4>
+    <div class="card">
+      <h3>金城ふ頭 立体駐車場</h3>
+      <p><b>料金：</b>平日 最大¥1,000／休日 最大¥1,500</p>
+      <p><b>停める場所：</b>3階が最短。連絡通路に直結。</p>
+      <p><b>駐車場→園：</b>約5分・屋根付き ☔OK</p>
+    </div>
+
+    <h4 class="sub-head">🚆 電車の場合</h4>
+    <div class="card">
+      <h3>あおなみ線「金城ふ頭駅」</h3>
+      <p><b>名古屋駅から：</b>約24分</p>
+      <p><b>駅→園：</b>屋根付きデッキで徒歩5〜10分</p>
+    </div>
+  </section>
+
+  <!-- ===== 持ち物 ===== -->
+  <section id="items">
+    <div class="brick-head bh-black">
+      <div class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
+      <h2>持ち物チェック</h2>
+      <p>タップでチェック（前夜に確認）</p>
+    </div>
+
+    <div class="progress" id="progress">0 / 10 そろった</div>
+
+    <div class="check"><span class="box">✓</span>☔ 折りたたみ傘（大人用）</div>
+    <div class="check"><span class="box">✓</span>🧥 レインコート（子ども用 ×3）</div>
+    <div class="check"><span class="box">✓</span>👕 着替え（多めに）</div>
+    <div class="check"><span class="box">✓</span>🧺 タオル</div>
+    <div class="check"><span class="box">✓</span>💧 飲み物・軽食</div>
+    <div class="check"><span class="box">✓</span>🔋 モバイルバッテリー</div>
+    <div class="check"><span class="box">✓</span>🎟️ チケット（スマホ保存）</div>
+    <div class="check"><span class="box">✓</span>💳 カード・現金</div>
+    <div class="check"><span class="box">✓</span>📸 カメラ / スマホ</div>
+    <div class="check"><span class="box">✓</span>🗺️ このしおり</div>
+  </section>
+
+  <footer>
+    LEGOLAND NAGOYA 家族のしおり ｜ 2026.07<br>
+    プラン変更OK。子どもの体調と気分が最優先🧱
+  </footer>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab on" data-tab="schedule"><span class="t-studs"><span class="t-stud"></span><span class="t-stud"></span></span><span class="icon">⏰</span>予定</button>
+    <button class="tab" data-tab="play"><span class="t-studs"><span class="t-stud"></span><span class="t-stud"></span></span><span class="icon">🎢</span>あそぶ</button>
+    <button class="tab" data-tab="food"><span class="t-studs"><span class="t-stud"></span><span class="t-stud"></span></span><span class="icon">🍔</span>ごはん</button>
+    <button class="tab" data-tab="access"><span class="t-studs"><span class="t-stud"></span><span class="t-stud"></span></span><span class="icon">🚗</span>アクセス</button>
+    <button class="tab" data-tab="items"><span class="t-studs"><span class="t-stud"></span><span class="t-stud"></span></span><span class="icon">✅</span>持ち物</button>
+  </div>
+</nav>
+
+<script>
+// タブ切り替え
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});
+    document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
+    btn.classList.add('on');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0});
+  });
+});
+
+// 天気トグル
+document.querySelectorAll('.wbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.wbtn').forEach(function(b){b.classList.remove('on');});
+    btn.classList.add('on');
+    document.getElementById('w-rain').classList.toggle('active', btn.dataset.w==='rain');
+    document.getElementById('w-sun').classList.toggle('active', btn.dataset.w==='sun');
+  });
+});
+
+// チェックリスト
+var checks = document.querySelectorAll('.check');
+function updateProgress(){
+  var done = document.querySelectorAll('.check.done').length;
+  var el = document.getElementById('progress');
+  el.textContent = done + ' / ' + checks.length + (done===checks.length ? ' 全部そろった！いってらっしゃい🧱🎉' : ' そろった');
+}
+checks.forEach(function(c){
+  c.addEventListener('click', function(){
+    c.classList.toggle('done');
+    updateProgress();
+  });
+});
+</script>
+</body>
+</html>
