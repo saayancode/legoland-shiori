@@ -83,6 +83,17 @@ header .sub{font-weight:700;font-size:.9rem;margin-top:4px;}
 .quick b{display:block;font-size:.95rem;font-weight:800;}
 .quick.warn{background:var(--yellow);}
 
+.official-btn{
+  display:block;text-align:center;text-decoration:none;
+  background:var(--black);color:var(--white);
+  font-weight:800;font-size:.85rem;
+  padding:11px;border-radius:var(--radius);
+  margin-bottom:22px;
+  box-shadow:0 4px 0 #000;
+  transition:transform .08s, box-shadow .08s;
+}
+.official-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000;}
+
 /* ===== セクション共通 ===== */
 section{display:none;animation:pop .18s ease-out;}
 section.active{display:block;}
@@ -121,6 +132,14 @@ section.active{display:block;}
 .card h3{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .card p{font-size:.88rem;margin-top:4px;}
 .card .meta{font-size:.8rem;font-weight:700;color:#555;margin-top:6px;}
+
+/* リンクカード（公式サイトへ遷移） */
+a.card{display:block;text-decoration:none;color:inherit;transition:transform .08s, box-shadow .08s;}
+a.card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--black);}
+.card .link-hint{
+  font-size:.75rem;font-weight:800;color:var(--blue);margin-top:8px;
+  display:flex;align-items:center;gap:4px;
+}
 
 .badge{
   display:inline-block;font-size:.68rem;font-weight:800;
@@ -279,6 +298,8 @@ nav{
     <div class="quick warn">1DAYパス<b>再入場 不可</b></div>
   </div>
 
+  <a class="official-btn" href="https://www.legoland.jp/" target="_blank" rel="noopener">🔗 レゴランド・ジャパン公式サイト</a>
+
   <!-- ===== 予定 ===== -->
   <section id="schedule" class="active">
     <div class="brick-head bh-red">
@@ -291,10 +312,10 @@ nav{
     <div class="slot c-blue"><div class="time">11:00<small>–12:00</small></div><div class="body"><b>アトラクション①</b><span>雨→屋内（サブマリン等）／晴れ→屋外（ドラゴン等）</span></div></div>
     <div class="slot c-green"><div class="time">12:00<small>–13:00</small></div><div class="body"><b>ランチ</b><span>11:30台に入れると混雑回避。「ごはん」タブ参照🍔</span></div></div>
     <div class="slot c-blue"><div class="time">13:00<small>–14:00</small></div><div class="body"><b>ショー・4D映画</b><span>ニンジャゴー・ライブやパレス・シネマで座って休憩も兼ねる</span></div></div>
-    <div class="slot c-yellow"><div class="time">14:00<small>–15:00</small></div><div class="body"><b>デュプロ・バレー</b><span>れおな・あおいがゆっくり遊べるエリア。大人も一息</span></div></div>
+    <div class="slot c-yellow"><div class="time">14:00<small>–15:00</small></div><div class="body"><b>デュプロ・プレイ</b><span>れおな・あおいがゆっくり遊べるエリア。大人も一息</span></div></div>
     <div class="slot c-red"><div class="time">15:00<small>–16:00</small></div><div class="body"><b>お土産・退園</b><span>最後に思い出の品を選んで締めくくり🎁</span></div></div>
 
-    <div class="tip">💡 あおいが疲れたらデュプロ・バレーで休憩。ベビーカー貸出（有料）もあり。</div>
+    <div class="tip">💡 あおいが疲れたらデュプロ・プレイで休憩。ベビーカー貸出（有料）もあり。</div>
   </section>
 
   <!-- ===== あそぶ ===== -->
@@ -312,22 +333,22 @@ nav{
 
     <div class="wgroup active" id="w-rain">
       <p style="font-size:.88rem;margin-bottom:12px;font-weight:700;">雨の日こそ屋内アトラクション攻略のチャンス。人が少なめでゆっくり回れる。</p>
-      <div class="card"><h3>🚢 サブマリン・アドベンチャー <span class="badge b-blue">全員OK</span></h3><p>潜水艦で本物の魚とレゴのオブジェを鑑賞。完全屋内。</p><p class="meta">おすすめ度 ★★★★★</p></div>
-      <div class="card"><h3>🏭 レゴ・ファクトリー・ツアー <span class="badge b-blue">全員OK</span></h3><p>ブロックの製造工程を見学。限定ブロックがもらえる！</p><p class="meta">おすすめ度 ★★★★★</p></div>
-      <div class="card"><h3>🎬 パレス・シネマ（4D映画） <span class="badge b-blue">全員OK</span></h3><p>風や水しぶきの演出つきレゴムービー。座って休憩にも◎</p><p class="meta">おすすめ度 ★★★★</p></div>
-      <div class="card"><h3>🥋 レゴニンジャゴー・ライブ <span class="badge b-blue">全員OK</span></h3><p>屋内ステージのライブショー。プロジェクションマッピングが圧巻。</p><p class="meta">おすすめ度 ★★★★★</p></div>
-      <div class="card"><h3>🎠 デュプロ・バレー <span class="badge b-yellow">れおな・あおい向け</span></h3><p>屋根付きの幼児向けプレイエリア。</p><p class="meta">おすすめ度 ★★★★★</p></div>
-      <div class="card"><h3>🎮 ロスト・キングダム・アドベンチャー <span class="badge b-blue">全員OK</span></h3><p>屋内シューティング。レーザー銃で的当て、家族対決が盛り上がる。</p><p class="meta">おすすめ度 ★★★★</p></div>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/submarine-adventure/" target="_blank" rel="noopener"><h3>🚢 サブマリン・アドベンチャー <span class="badge b-blue">全員OK</span></h3><p>潜水艦で本物の魚とレゴのオブジェを鑑賞。完全屋内。</p><p class="meta">おすすめ度 ★★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/lego-factory-tour/" target="_blank" rel="noopener"><h3>🏭 レゴ・ファクトリー・ツアー <span class="badge b-blue">全員OK</span></h3><p>ブロックの製造工程を見学。限定ブロックがもらえる！</p><p class="meta">おすすめ度 ★★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/palace-cinema/" target="_blank" rel="noopener"><h3>🎬 パレス・シネマ（4D映画） <span class="badge b-blue">全員OK</span></h3><p>風や水しぶきの演出つきレゴムービー。座って休憩にも◎</p><p class="meta">おすすめ度 ★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/lego-ninjago-live/" target="_blank" rel="noopener"><h3>🥋 レゴニンジャゴー・ライブ <span class="badge b-blue">全員OK</span></h3><p>屋内ステージのライブショー。プロジェクションマッピングが圧巻。</p><p class="meta">おすすめ度 ★★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/duplo-play/" target="_blank" rel="noopener"><h3>🎠 デュプロ・プレイ <span class="badge b-yellow">れおな・あおい向け</span></h3><p>屋根付きの幼児向けプレイエリア。</p><p class="meta">おすすめ度 ★★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/lost-kingdom-adventure/" target="_blank" rel="noopener"><h3>🎮 ロスト・キングダム・アドベンチャー <span class="badge b-blue">全員OK</span></h3><p>屋内シューティング。レーザー銃で的当て、家族対決が盛り上がる。</p><p class="meta">おすすめ度 ★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
       <div class="tip">🎁 スタッフに「雨の日シールありますか？」と聞くと限定ステッカーがもらえることあり。</div>
     </div>
 
     <div class="wgroup" id="w-sun">
       <p style="font-size:.88rem;margin-bottom:12px;font-weight:700;">雨が止んだら屋外へ。濡れてもいい着替えがあると安心。</p>
-      <div class="card"><h3>🐉 ザ・ドラゴン <span class="badge b-red">みおり・れおな向け</span></h3><p>ミニコースター。スリル満点！</p><p class="meta">おすすめ度 ★★★★★</p></div>
-      <div class="card"><h3>🚗 ドライビング・スクール <span class="badge b-red">6歳以上</span></h3><p>レゴの車を自分で運転。免許証風カードも作れる。</p><p class="meta">おすすめ度 ★★★★</p></div>
-      <div class="card"><h3>🚙 ジュニア・ドライビング・スクール <span class="badge b-yellow">あおい向け</span></h3><p>小さい子向けの運転体験。</p><p class="meta">おすすめ度 ★★★★★</p></div>
-      <div class="card"><h3>🏘️ ミニランド <span class="badge b-blue">全員OK</span></h3><p>日本の名所をレゴで再現。じっくり見ると発見だらけ。</p><p class="meta">おすすめ度 ★★★★</p></div>
-      <div class="card"><h3>🌊 スクイッド・サーファー <span class="badge b-green">濡れてもOKな時</span></h3><p>水しぶきを浴びるアトラクション。晴れの日は爽快。</p><p class="meta">おすすめ度 ★★★★</p></div>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/the-dragon/" target="_blank" rel="noopener"><h3>🐉 ザ・ドラゴン <span class="badge b-red">みおり・れおな向け</span></h3><p>ミニコースター。スリル満点！</p><p class="meta">おすすめ度 ★★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/driving-school/" target="_blank" rel="noopener"><h3>🚗 ドライビング・スクール <span class="badge b-red">6歳以上</span></h3><p>レゴの車を自分で運転。免許証風カードも作れる。</p><p class="meta">おすすめ度 ★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/jr-driving-school/" target="_blank" rel="noopener"><h3>🚙 ジュニア・ドライビング・スクール <span class="badge b-yellow">あおい向け</span></h3><p>小さい子向けの運転体験。</p><p class="meta">おすすめ度 ★★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/miniland/" target="_blank" rel="noopener"><h3>🏘️ ミニランド <span class="badge b-blue">全員OK</span></h3><p>日本の名所をレゴで再現。じっくり見ると発見だらけ。</p><p class="meta">おすすめ度 ★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
+      <a class="card" href="https://www.legoland.jp/resort-guide/legoland/attractions/squid-surfer/" target="_blank" rel="noopener"><h3>🌊 スクイッド・サーファー <span class="badge b-green">濡れてもOKな時</span></h3><p>水しぶきを浴びるアトラクション。晴れの日は爽快。</p><p class="meta">おすすめ度 ★★★★</p><p class="link-hint">🔗 公式サイトで詳細</p></a>
     </div>
   </section>
 
